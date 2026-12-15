@@ -256,3 +256,55 @@ class NfcCardView(viewsets.ModelViewSet):
         }
 
         return Response(response, status=status.HTTP_200_OK)
+
+    def create(self, request):
+        serializer = self.serializer_class(request)
+        if serializer.is_valid():
+            serializer.save()
+
+            response = {
+                'message': 'data berhasil ditambahkan',
+                'status': status.HTTP_200_OK,
+                'data': serializer.data,
+            }
+            return Response(response, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def get(self, request, pk):
+        nfc = self.get_object(pk)
+        serializer = self.serializer_class(nfc)
+
+        response = {
+            'message': 'data berhasil ditemukan',
+            'status': status.HTTP_200_OK,
+            'data': serializer.data
+        }
+
+        return Response(response, status=status.HTTP_200_OK)
+
+    def update(self, request, pk):
+        nfc = self.get_object(pk)
+        serializer = self.serializer_class(nfc, data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+
+            response = {
+                'message': 'data berhasil dirubah',
+                'status': status.HTTP_200_OK,
+                'data': serializer.data
+            }
+
+            return Response(response, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def delete(self, request, pk):
+        nfc = self.get_object(pk)
+        nfc.delete()
+
+        response = {
+            'message': 'data berhasil dihapus',
+            'status': status.HTTP_200_OK
+        }
+
+        return Response(response, status=status.HTTP_200_OK)
