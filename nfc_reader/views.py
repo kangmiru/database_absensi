@@ -308,3 +308,76 @@ class NfcCardView(viewsets.ModelViewSet):
         }
 
         return Response(response, status=status.HTTP_200_OK)
+
+class AttendanceViews(viewsets.ModelViewSet):
+    serializer_class = AttendanceSerializer
+
+    def get_queryset(self):
+        return Attendance.objects.all()
+
+    def get_object(self, pk):
+        return Attendance.objects.get(pk=pk)
+
+    def list(self):
+        query = self.get_queryset()
+        serializer = self.serializer_class(query, many=True)
+        data = serializer.data()
+
+        response = {
+            'message': 'data ditampilkan',
+            'status': status.HTTP_200_OK,
+            'data': data,
+        }
+
+        return Response(response, status=status.HTTP_200_OK)
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.serializer_class(request)
+        if serializer.is_valid():
+            serializer.save()
+
+            response = {
+                'message': 'data berhasil ditambahkan',
+                'status': status.HTTP_200_OK,
+                'data': serializer.data,
+            }
+
+            return Response(response, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def get(self, request, pk):
+        attendance = self.get_object(pk)
+        serializer = self.serializer_class(attendance)
+
+        response = {
+            'message': 'data berhasil ditemukan',
+            'status': status.HTTP_200_OK,
+            'data': serializer.data
+        }
+
+        return Response(response, status=status.HTTP_200_OK)
+
+    def update(self, request, pk):
+        attendance = self.get_object(pk)
+        serializer = self.serializer_class(attendance, data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+
+            response = {
+                'message': 'data berhasil diupdate',
+                'status': status.HTTP_200_OK,
+                'data': serializer.data
+            }
+
+            return Response(response, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def delete(self, request, pk):
+        attendance = self.get_object(pk)
+        attendance.delete()
+
+        response = {
+            'message': 'data berhasil dihapus',
+            'status': status.HTTP_200_OK,
+        }
