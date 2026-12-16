@@ -11,13 +11,7 @@ class UserView(viewsets.ModelViewSet):
     def get_queryset(self):
         return User.objects.all()
 
-    def get_object(self, pk):
-        try:
-            return User.objects.get(pk=pk)
-        except User.DoesNotExist:
-            return status.HTTP_400_BAD_REQUEST
-
-    def list(self):
+    def list(self, request):
         query = self.get_queryset()
         serializer = self.serializer_class(query, many=True)
         data = serializer.data
@@ -44,7 +38,7 @@ class UserView(viewsets.ModelViewSet):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def get(self, request, pk, format=None):
-        user = self.get_object(pk)
+        user = self.get_object()
         serializer = self.get_serializer(user)
 
         response = {
@@ -56,7 +50,7 @@ class UserView(viewsets.ModelViewSet):
         return Response(response, status=status.HTTP_200_OK)
 
     def update(self, request, pk, format=None):
-        user = self.get_object(pk)
+        user = self.get_object()
         serializer = self.serializer_class(user, data=request.data)
         if serializer.is_valid():
             serializer.save()
@@ -71,7 +65,7 @@ class UserView(viewsets.ModelViewSet):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def delete(self, request, pk, format=None):
-        user = self.get_object(pk)
+        user = self.get_object()
         user.delete()
 
         response = {
@@ -86,12 +80,6 @@ class RoleView(viewsets.ModelViewSet):
 
     def get_queryset(self):
         return Role.objects.all()
-
-    def get_object(self, pk):
-        try:
-            return Role.objects.get(pk=pk)
-        except Role.DoesNotExist:
-            return status.HTTP_400_BAD_REQUEST
 
     def list(self):
         query = self.get_queryset()
@@ -120,7 +108,7 @@ class RoleView(viewsets.ModelViewSet):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def get(self, request, pk, format=None):
-        role = self.get_object(pk)
+        role = self.get_object()
         serializer = self.serializer_class(role)
 
         response = {
@@ -132,7 +120,7 @@ class RoleView(viewsets.ModelViewSet):
         return Response(response, status=status.HTTP_200_OK)
 
     def update(self, request, pk, format=None):
-        role = self.get_object(pk)
+        role = self.get_object()
         serializer = self.get_serializer(role, data=request.data)
         if serializer.is_valid():
             serializer.save()
@@ -147,7 +135,7 @@ class RoleView(viewsets.ModelViewSet):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def delete(self, request, pk, format=None):
-        role = self.get_object(pk)
+        role = self.get_object()
         role.delete()
 
         response = {
@@ -162,12 +150,6 @@ class UserRoleView(viewsets.ModelViewSet):
 
     def get_queryset(self):
         return UserRole.objects.all()
-
-    def get_object(self, pk):
-        try:
-            return UserRole.objects.get(pk=pk)
-        except UserRole.DoesNotExist:
-            return status.HTTP_400_BAD_REQUEST
 
     def list(self):
         query = self.get_queryset()
@@ -195,7 +177,7 @@ class UserRoleView(viewsets.ModelViewSet):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def get(self, request, pk):
-        userRole = self.get_object(pk)
+        userRole = self.get_object()
         serializer = self.serializer_class(userRole)
 
         response = {
@@ -207,7 +189,7 @@ class UserRoleView(viewsets.ModelViewSet):
         return Response(response, status=status.HTTP_200_OK)
 
     def update(self, request, pk):
-        userRole = self.get_object(pk)
+        userRole = self.get_object()
         serializer = self.serializer_class(userRole, data = request.data)
         if serializer.is_valid():
             serializer.save()
@@ -237,12 +219,6 @@ class NfcCardView(viewsets.ModelViewSet):
 
     def get_queryset(self):
         return NfcCard.objects.all()
-
-    def get_object(self, pk):
-        try:
-            return NfcCard.objects.get(pk=pk)
-        except NfcCard.DoesNotExist():
-            return status.HTTP_400_BAD_REQUEST
 
     def list(self):
         query = self.get_queryset()
@@ -283,7 +259,7 @@ class NfcCardView(viewsets.ModelViewSet):
         return Response(response, status=status.HTTP_200_OK)
 
     def update(self, request, pk):
-        nfc = self.get_object(pk)
+        nfc = self.get_object()
         serializer = self.serializer_class(nfc, data=request.data)
 
         if serializer.is_valid():
@@ -299,7 +275,7 @@ class NfcCardView(viewsets.ModelViewSet):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def delete(self, request, pk):
-        nfc = self.get_object(pk)
+        nfc = self.get_object()
         nfc.delete()
 
         response = {
@@ -314,9 +290,6 @@ class AttendanceViews(viewsets.ModelViewSet):
 
     def get_queryset(self):
         return Attendance.objects.all()
-
-    def get_object(self, pk):
-        return Attendance.objects.get(pk=pk)
 
     def list(self):
         query = self.get_queryset()
@@ -346,7 +319,7 @@ class AttendanceViews(viewsets.ModelViewSet):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def get(self, request, pk):
-        attendance = self.get_object(pk)
+        attendance = self.get_object()
         serializer = self.serializer_class(attendance)
 
         response = {
@@ -358,7 +331,7 @@ class AttendanceViews(viewsets.ModelViewSet):
         return Response(response, status=status.HTTP_200_OK)
 
     def update(self, request, pk):
-        attendance = self.get_object(pk)
+        attendance = self.get_object()
         serializer = self.serializer_class(attendance, data=request.data)
 
         if serializer.is_valid():
@@ -374,7 +347,7 @@ class AttendanceViews(viewsets.ModelViewSet):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def delete(self, request, pk):
-        attendance = self.get_object(pk)
+        attendance = self.get_object()
         attendance.delete()
 
         response = {
