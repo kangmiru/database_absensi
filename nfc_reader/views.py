@@ -81,7 +81,7 @@ class RoleView(viewsets.ModelViewSet):
     def get_queryset(self):
         return Role.objects.all()
 
-    def list(self):
+    def list(self, request):
         query = self.get_queryset()
         serializer = self.serializer_class(query, many=True)
         data = serializer.data
@@ -151,7 +151,7 @@ class UserRoleView(viewsets.ModelViewSet):
     def get_queryset(self):
         return UserRole.objects.all()
 
-    def list(self):
+    def list(self, request):
         query = self.get_queryset()
         serializer = self.serializer_class(query, many=True)
         data = serializer.data
@@ -220,10 +220,10 @@ class NfcCardView(viewsets.ModelViewSet):
     def get_queryset(self):
         return NfcCard.objects.all()
 
-    def list(self):
+    def list(self, request):
         query = self.get_queryset()
         serializer = self.serializer_class(query, many=True)
-        data = serializer.data()
+        data = serializer.data
 
         response = {
             'message': 'data ditampilkan',
@@ -291,10 +291,10 @@ class AttendanceViews(viewsets.ModelViewSet):
     def get_queryset(self):
         return Attendance.objects.all()
 
-    def list(self):
+    def list(self, request):
         query = self.get_queryset()
         serializer = self.serializer_class(query, many=True)
-        data = serializer.data()
+        data = serializer.data
 
         response = {
             'message': 'data ditampilkan',
